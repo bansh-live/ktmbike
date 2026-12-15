@@ -1677,3 +1677,425 @@ h1 .orange {
     animation: none;
   }
 }
+
+
+
+
+
+
+
+
+
+/* SECTION 05 — FINAL EXPERIENCE */
+
+.final-experience {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: #050505;
+    color: #f5f1eb;
+    padding: 35px 6% 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    isolation: isolate;
+}
+
+.final-background {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.3)),
+        radial-gradient(ellipse at 75% 65%, #302019 0%, #111 42%, #050505 75%);
+}
+
+.final-orange-glow {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    right: 5%;
+    top: 20%;
+    border-radius: 50%;
+    background: #ff5a1f;
+    filter: blur(180px);
+    opacity: .18;
+    z-index: -2;
+}
+
+.final-topline {
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.final-content {
+    position: relative;
+    z-index: 3;
+    margin-top: 75px;
+    max-width: 700px;
+}
+
+.final-eyebrow {
+    font-size: 10px;
+    color: #ff5a1f;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.final-content h2 {
+    font-size: clamp(85px, 13vw, 185px);
+    font-weight: 950;
+    letter-spacing: -10px;
+    line-height: .78;
+}
+
+.final-content h2 span {
+    color: #ff5a1f;
+}
+
+.final-description {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+    margin-top: 35px;
+}
+
+.final-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    padding: 17px 23px;
+    margin-top: 35px;
+    border: 1px solid rgba(255, 90, 31, .7);
+    color: #fff;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .35s ease;
+}
+
+.final-cta:hover {
+    background: #ff5a1f;
+    border-color: #ff5a1f;
+    color: #050505;
+}
+
+.final-arrow {
+    font-size: 18px;
+}
+
+.final-bike-wrap {
+    position: absolute;
+    z-index: 1;
+    width: 65%;
+    right: -5%;
+    top: 15%;
+    pointer-events: none;
+}
+
+.final-bike {
+    width: 83%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 35px 40px rgba(0,0,0,.8));
+    animation: finalBikeReveal 1.5s ease-out both;
+}
+
+.final-bottom {
+    position: relative;
+    z-index: 3;
+    border-top: 1px solid #292929;
+    padding-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.final-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: .9;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.final-brand-mark {
+    color: #ff5a1f;
+    font-size: 30px;
+}
+
+.final-brand > span:last-child {
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.final-bottom p,
+.final-back-top {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+.final-back-top {
+    color: #f5f1eb;
+    text-decoration: none;
+    transition: color .3s;
+}
+
+.final-back-top:hover {
+    color: #ff5a1f;
+}
+
+@keyframes finalBikeReveal {
+    from {
+        opacity: 0;
+        transform: translateX(100px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .final-experience {
+        min-height: 850px;
+    }
+
+    .final-content {
+        margin-top: 80px;
+    }
+
+    .final-content h2 {
+        font-size: clamp(85px, 17vw, 135px);
+    }
+
+    .final-bike-wrap {
+        width: 100%;
+        right: -12%;
+        top: 43%;
+    }
+
+    .final-bottom {
+        margin-top: auto;
+    }
+}
+
+@media (max-width: 500px) {
+    .final-experience {
+        min-height: 780px;
+        padding: 25px 5%;
+    }
+
+    .final-topline {
+        font-size: 8px;
+        letter-spacing: 1px;
+        gap: 15px;
+    }
+
+    .final-content {
+        margin-top: 90px;
+    }
+
+    .final-eyebrow {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .final-content h2 {
+        font-size: 86px;
+        letter-spacing: -6px;
+    }
+
+    .final-description {
+        font-size: 12px;
+        margin-top: 25px;
+    }
+
+    .final-bike-wrap {
+        width: 120%;
+        right: -25%;
+        top: 48%;
+    }
+
+    .final-cta {
+        padding: 14px;
+        font-size: 8px;
+        gap: 15px;
+    }
+
+    .final-bottom p {
+        display: none;
+    }
+
+    .final-bottom {
+        padding-top: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .final-bike {
+        animation: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* SECTION 06 — CINEMATIC GALLERY */
+
+.duke-gallery {
+    background: #080808;
+    color: #f5f1eb;
+    padding: 110px 6%;
+    overflow: hidden;
+}
+
+.gallery-topline,
+.gallery-bottom {
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.gallery-heading {
+    margin: 85px 0 55px;
+}
+
+.gallery-heading p {
+    color: #ff5a1f;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.gallery-heading h2 {
+    font-size: clamp(45px, 8vw, 100px);
+    font-weight: 900;
+    letter-spacing: -5px;
+    line-height: .95;
+}
+
+.gallery-heading h2 span {
+    color: #ff5a1f;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 22px;
+}
+
+.gallery-card {
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+    background: #171717;
+}
+
+.gallery-card.gallery-small {
+    height: 320px;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .9s cubic-bezier(.2,.7,.2,1);
+    filter: brightness(.75);
+}
+
+.gallery-card:hover img {
+    transform: scale(1.07);
+    filter: brightness(.95);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(
+        0deg,
+        rgba(0,0,0,.85),
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+.gallery-overlay span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #ff5a1f;
+    margin-bottom: 10px;
+}
+
+.gallery-overlay h3 {
+    font-size: clamp(20px, 3vw, 34px);
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+.gallery-bottom {
+    border-top: 1px solid #292929;
+    padding-top: 25px;
+    margin-top: 60px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .duke-gallery {
+        padding: 75px 5%;
+    }
+
+    .gallery-heading {
+        margin: 65px 0 35px;
+    }
+
+    .gallery-heading h2 {
+        font-size: 48px;
+        letter-spacing: -3px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .gallery-card,
+    .gallery-card.gallery-small {
+        height: 300px;
+    }
+
+    .gallery-bottom {
+        margin-top: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-card img {
+        transition: none;
+    }
+}
