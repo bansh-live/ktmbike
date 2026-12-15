@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,13 +8,17 @@
   <title>KTM 390 Duke — Rule Your Ride</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
   <script defer src="js/hero.js"></script>
   <script defer src="js/power.js"></script>
+  <script type="module" src="js/power-experience.js"></script>
 </head>
+
 <body>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Duke 390 home">
@@ -25,15 +30,8 @@
 
   <main id="top">
     <section class="hero" id="hero" aria-label="KTM Duke 390 cinematic reveal">
-      <video
-        class="hero-video"
-        id="heroVideo"
-        src="assets/videos/duke-hero.mp4"
-        muted
-        playsinline
-        preload="auto"
-        disablepictureinpicture
-      ></video>
+      <video class="hero-video" id="heroVideo" src="assets/videos/duke-hero.mp4" muted playsinline preload="auto"
+        disablepictureinpicture></video>
       <div class="hero-shade"></div>
       <div class="hero-vignette"></div>
 
@@ -57,67 +55,187 @@
       <div class="load-state" id="loadState">LOADING CINEMATIC EXPERIENCE <span id="loadPercent">0%</span></div>
     </section>
 
- 
+
   </main>
 
-<!-- SECTION 02: THE POWER -->
-<section class="power-section" id="power">
 
-    <div class="power-topline">
-        <span>02 / THE POWER</span>
-        <span>ENGINEERING THE BEAST</span>
+  <!-- SECTION 02: THE POWER -->
+  <section class="power-experience" id="power">
+
+    <div class="power-intro">
+      <span class="power-eyebrow">02 — ENGINEERING THE BEAST</span>
+      <h2>POWER IS<br><span>PERSONAL.</span></h2>
+      <p>BEHIND EVERY ROAR, THERE IS ENGINEERING.</p>
     </div>
 
-    <div class="power-heading">
-        <p>PURE PERFORMANCE. ZERO COMPROMISE.</p>
-        <h2>BUILT TO BE<br><span>UNLEASHED.</span></h2>
+    <div class="power-sticky">
+
+      <div class="power-visual">
+        <canvas id="power-engine-canvas"></canvas>
+
+        <div class="power-orbit orbit-one"></div>
+        <div class="power-orbit orbit-two"></div>
+
+        <div class="power-coordinate">ENGINE / 349.32 CC</div>
+
+        <div class="power-tag tag-left">
+          <span class="tag-dot"></span>
+          <span>PRECISION MACHINED</span>
+        </div>
+
+        <div class="power-tag tag-right">
+          <span class="tag-dot"></span>
+          <span>LIQUID COOLED</span>
+        </div>
+
+        <div class="power-scroll-indicator">
+          <span>SCROLL TO DISASSEMBLE</span>
+          <div></div>
+        </div>
+      </div>
+
+      <div class="power-copy">
+        <span class="power-counter">01 / 03</span>
+        <h3 id="power-title">THE<br>HEART.</h3>
+        <p id="power-description">
+          A compact powerhouse engineered for instant response
+          and an uncompromising riding experience.
+        </p>
+      </div>
+
+      <div class="power-stat power-stat-left">
+        <span>ENGINE CAPACITY</span>
+        <strong>349.32 <small>CC</small></strong>
+      </div>
+
+      <div class="power-stat power-stat-right">
+        <span>MAXIMUM POWER</span>
+        <strong>41.5 <small>PS</small></strong>
+      </div>
+
+      <div class="power-stat power-stat-bottom">
+        <span>MAXIMUM TORQUE</span>
+        <strong>33.5 <small>Nm</small></strong>
+      </div>
+
+      <div class="power-progress">
+        <span></span>
+      </div>
+
     </div>
 
-    <div class="power-stage">
+    <div class="power-ending">
+      <span>ENGINEERED TO PERFORM.</span>
+      <h2>FEEL THE<br><span>MECHANICS.</span></h2>
+      <p>NOT JUST POWER. A STATEMENT OF ENGINEERING.</p>
+    </div>
 
-        <div class="engine-canvas-wrap">
-            <canvas id="engine-canvas"></canvas>
+  </section>
 
-            <div class="engine-label engine-label-top">
-                <span class="label-line"></span>
-                <span>LIQUID COOLED</span>
-            </div>
 
-            <div class="engine-label engine-label-bottom">
-                <span class="label-line"></span>
-                <span>ENGINE SYSTEM</span>
-            </div>
+
+
+
+
+
+  <!-- SECTION 03: EVERY DETAIL -->
+  <section class="detail-section" id="details">
+
+    <div class="detail-header">
+      <span>03 / EVERY DETAIL</span>
+      <span>DESIGN WITHOUT COMPROMISE</span>
+    </div>
+
+    <div class="detail-intro">
+      <p>FORM MEETS FUNCTION</p>
+      <h2>BUILT TO<br><span>BE SEEN.</span></h2>
+    </div>
+
+    <div class="detail-showcase">
+
+      <div class="detail-bike">
+        <img src="https://images.pexels.com/photos/36838999/pexels-photo-36838999.jpeg" alt="KTM 390 Duke"
+          class="detail-bike-image">
+
+        <div class="detail-hotspot hotspot-one">
+          <span></span>
+          <p>LED HEADLIGHT</p>
         </div>
 
-        <div class="power-spec power-spec-left">
-            <span class="spec-number">01</span>
-            <h3>349.32 <small>CC</small></h3>
-            <p>DISPLACEMENT</p>
+        <div class="detail-hotspot hotspot-two">
+          <span></span>
+          <p>MUSCULAR TANK</p>
         </div>
 
-        <div class="power-spec power-spec-right">
-            <span class="spec-number">02</span>
-            <h3>41.5 <small>PS</small></h3>
-            <p>MAXIMUM POWER</p>
+        <div class="detail-hotspot hotspot-three">
+          <span></span>
+          <p>TRELLIS FRAME</p>
         </div>
 
-        <div class="power-spec power-spec-bottom">
-            <span class="spec-number">03</span>
-            <h3>33.5 <small>Nm</small></h3>
-            <p>MAXIMUM TORQUE</p>
-        </div>
+      </div>
+
+      <div class="detail-info">
+        <span class="detail-index">01 — FRONT DESIGN</span>
+        <h3>AGGRESSIVE<br>BY NATURE.</h3>
+        <p>
+          A distinctive front profile with an aggressive LED
+          headlight design that gives the Duke its unmistakable identity.
+        </p>
+      </div>
 
     </div>
 
-    <div class="power-footer">
-        <p>ONE ENGINE. UNLIMITED ATTITUDE.</p>
-        <span>SCROLL TO EXPLORE <i>↓</i></span>
+    <div class="detail-cards">
+
+      <article class="detail-card">
+        <img src="https://images.pexels.com/photos/29358756/pexels-photo-29358756.jpeg" alt="LED headlight">
+        <div>
+          <span>01 / LIGHTING</span>
+          <h3>OWN THE NIGHT.</h3>
+          <p>Distinctive LED lighting and an aggressive front identity.</p>
+        </div>
+      </article>
+
+      <article class="detail-card">
+        <img src="https://images.pexels.com/photos/14723101/pexels-photo-14723101.jpeg" alt="Fuel tank design">
+        <div>
+          <span>02 / BODYWORK</span>
+          <h3>SHARP CHARACTER.</h3>
+          <p>Bold tank styling and muscular bodywork.</p>
+        </div>
+      </article>
+
+      <article class="detail-card">
+        <img src="https://images.pexels.com/photos/41621650/pexels-photo-41621650.jpeg" alt="Trellis frame">
+        <div>
+          <span>03 / STRUCTURE</span>
+          <h3>BUILT WITH PURPOSE.</h3>
+          <p>Distinctive frame design and purposeful engineering.</p>
+        </div>
+      </article>
+
+      <article class="detail-card">
+        <img src="https://images.pexels.com/photos/17189026/pexels-photo-17189026.jpeg"
+          alt=" Wheel and suspension">
+        <div>
+          <span>04 / HARDWARE</span>
+          <h3>READY TO ATTACK.</h3>
+          <p>Sporty wheel, braking and suspension details.</p>
+        </div>
+      </article>
+
     </div>
 
-</section>
+    <div class="detail-bottom">
+      <span>NOTHING IS ORDINARY.</span>
+      <span>EXPLORE THE DETAILS ↗</span>
+    </div>
+
+  </section>
 
 
 
 
 </body>
+
 </html>
