@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>KTM 390 Duke — Rule Your Ride</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script defer src="js/hero.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Duke 390 home">
+      <span class="brand-mark">KTM</span><span class="brand-rule"></span><span class="brand-model">390 DUKE</span>
+    </a>
+    <div class="header-note">THE CORNER ROCKET <span> / </span> INDIA</div>
+    <a class="header-cta" href="#next">EXPLORE <b>↗</b></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero" aria-label="KTM Duke 390 cinematic reveal">
+      <video
+        class="hero-video"
+        id="heroVideo"
+        src="assets/videos/duke-hero.mp4"
+        muted
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+      ></video>
+      <div class="hero-shade"></div>
+      <div class="hero-vignette"></div>
+
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> UNLEASH THE STREET</p>
+        <h1><span>RULE YOUR</span><span class="orange">RIDE<span class="period">.</span></span></h1>
+        <p class="subline">KTM 390 DUKE <span>— BUILT FOR THE BOLD.</span></p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-specs">
+          <span><b>349.32</b> CC</span>
+          <span><b>41.5</b> PS</span>
+          <span><b>33.5</b> Nm</span>
+        </div>
+        <div class="scroll-cue"><span class="mouse"><i></i></span><span>SCROLL TO REVEAL</span></div>
+        <div class="sequence"><b id="frameProgress">00</b><span> / 08 SEC</span></div>
+      </div>
+
+      <div class="side-label">PURE STREET PERFORMANCE / 001</div>
+      <div class="load-state" id="loadState">LOADING CINEMATIC EXPERIENCE <span id="loadPercent">0%</span></div>
+    </section>
+
+    <section class="next-section" id="next">
+      <p class="next-kicker">02 / THE POWER</p>
+      <h2>POWER HAS<br><span>A NEW FORM.</span></h2>
+      <p class="next-copy">The next chapter of the Duke experience starts here.</p>
+    </section>
+  </main>
+</body>
+</html>
