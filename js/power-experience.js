@@ -24,7 +24,7 @@ if (section && canvas) {
         powerPreference: "high-performance"
     });
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.3;
@@ -325,7 +325,7 @@ if (section && canvas) {
     };
 
     // PARTICLES
-    const particleCount = 260;
+    const particleCount = 140;
     const particleGeometry = new THREE.BufferGeometry();
     const particlePositions = new Float32Array(particleCount * 3);
 
@@ -373,9 +373,18 @@ if (section && canvas) {
         );
     }
 
-    window.addEventListener("scroll", getScrollProgress, {
-        passive: true
-    });
+    let scrollFrame = 0;
+
+    function requestScrollProgress() {
+        if (scrollFrame) return;
+
+        scrollFrame = requestAnimationFrame(() => {
+            scrollFrame = 0;
+            getScrollProgress();
+        });
+    }
+
+    window.addEventListener("scroll", requestScrollProgress, { passive: true });
 
     getScrollProgress();
 
@@ -431,22 +440,17 @@ if (section && canvas) {
     // ANIMATION LOOP
     const clock = new THREE.Clock();
 
-    let isVisible = true;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let loopRunning = false;
 
-    const observer = new IntersectionObserver(entries => {
-        isVisible = entries[0].isIntersecting;
-    }, { threshold: 0 });
-
-    observer.observe(section);
-
-    renderer.setAnimationLoop(() => {
-
-        if (!isVisible) return;
+    function animatePowerScene() {
+        if (reduceMotion) {
+            progress = targetProgress;
+        } else {
+            progress += (targetProgress - progress) * 0.055;
+        }
 
         const elapsed = clock.getElapsedTime();
-
-        // Smooth progress
-        progress += (targetProgress - progress) * 0.055;
 
         // Exploded engine animation
         Object.keys(parts).forEach(name => {
@@ -483,7 +487,7 @@ if (section && canvas) {
         particles.rotation.x = mouseY * 0.08;
 
         // Lighting
-        orangeLight.intensity = 55 + Math.sin(elapsed * 1.5) * 10;
+        orangeLight.intensity = 55 + (reduceMotion ? 0 : Math.sin(elapsed * 1.5) * 10);
         backLight.intensity = 70 + progress * 30;
 
         // Floor glow
@@ -495,7 +499,21 @@ if (section && canvas) {
         updateText(progress);
 
         renderer.render(scene, camera);
-    });
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        const isVisible = entries[0].isIntersecting;
+
+        if (isVisible && !loopRunning) {
+            loopRunning = true;
+            renderer.setAnimationLoop(animatePowerScene);
+        } else if (!isVisible && loopRunning) {
+            loopRunning = false;
+            renderer.setAnimationLoop(null);
+        }
+    }, { rootMargin: "100px 0px", threshold: 0 });
+
+    observer.observe(section);
 
     // RESIZE
     function resizePowerScene() {
@@ -508,12 +526,10 @@ if (section && canvas) {
         camera.updateProjectionMatrix();
 
         renderer.setSize(width, height, false);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
     }
 
     const resizeObserver = new ResizeObserver(resizePowerScene);
     resizeObserver.observe(canvas);
-    window.addEventListener("resize", resizePowerScene);
-
     resizePowerScene();
 }

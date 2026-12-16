@@ -14,6 +14,7 @@
 html {
   background: var(--black);
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -22,6 +23,18 @@ body {
   color: var(--white);
   font-family: var(--body);
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 769px) {
+  .detail-section,
+  .specs-experience,
+  .final-experience,
+  .duke-gallery,
+  .duke-dna {
+    content-visibility: auto;
+    contain-intrinsic-size: 900px;
+  }
 }
 
 a {

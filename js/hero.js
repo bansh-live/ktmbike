@@ -7,10 +7,8 @@
 
   if (!video || !hero) return;
 
-  let scrollTween = null;
   let initialized = false;
 
-  // Keep the video paused: scroll position, not autoplay, controls its frames.
   video.pause();
 
   function initScrollScrub() {
@@ -24,35 +22,43 @@
     gsap.registerPlugin(ScrollTrigger);
 
     const playhead = { time: 0 };
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // A longer scroll distance gives the mouse wheel more precise frame control.
-    scrollTween = gsap.to(playhead, {
+    gsap.to(playhead, {
       time: video.duration,
       ease: "none",
       onUpdate: () => {
-        // Seeking is intentionally driven by the scroll playhead.
         if (Math.abs(video.currentTime - playhead.time) > 0.012) {
           video.currentTime = playhead.time;
         }
-        frameProgress.textContent = String(Math.min(8, Math.floor((playhead.time / video.duration) * 8) + 1)).padStart(2, "0");
+        const frame = Math.min(8, Math.floor((playhead.time / video.duration) * 8) + 1);
+        frameProgress.textContent = String(frame).padStart(2, "0");
       },
       scrollTrigger: {
         trigger: hero,
         start: "top top",
         end: () => "+=" + Math.round(window.innerHeight * 3.2),
         pin: true,
-        scrub: 0.25,
+        scrub: reduceMotion ? false : 0.35,
         anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: self => {
-          const seconds = self.progress * video.duration;
-          frameProgress.textContent = String(Math.min(8, Math.floor(seconds) + 1)).padStart(2, "0");
-        }
+        invalidateOnRefresh: true
       }
     });
 
-    loadState.textContent = "SCROLL TO CONTROL THE REVEAL";
-    window.addEventListener("resize", () => ScrollTrigger.refresh(), { passive: true });
+    loadState.textContent = reduceMotion
+      ? "REDUCED MOTION MODE"
+      : "SCROLL TO CONTROL THE REVEAL";
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 120);
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) video.pause();
+    });
+
     ScrollTrigger.refresh();
   }
 
@@ -71,7 +77,7 @@
   }, { once: true });
 
   video.addEventListener("error", () => {
-    loadState.textContent = "VIDEO LOAD ERROR — CHECK assets/videos/duke-hero.mp4";
+    loadState.textContent = "VIDEO LOAD ERROR - CHECK assets/videos/duke-hero.mp4";
   });
 
   // Handles browsers where metadata/data is already cached before listeners run.
