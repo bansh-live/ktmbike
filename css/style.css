@@ -909,7 +909,7 @@ h1 .orange {
   left: 8%;
   top: 50%;
   z-index: 4;
-  width: 230px;
+  width: min(35vw, 430px);
   transform: translateY(-50%);
   pointer-events: none;
 }
@@ -1031,7 +1031,7 @@ h1 .orange {
   }
 
   .power-intro h2 {
-    font-size: 65px;
+    font-size: clamp(42px, 13vw, 65px);
     letter-spacing: -4px;
   }
 
@@ -1040,37 +1040,44 @@ h1 .orange {
   }
 
   .power-copy {
-    top: 12%;
+    top: 9%;
     left: 6%;
-    width: 180px;
+    width: 58%;
     transform: none;
   }
 
   .power-copy h3 {
-    font-size: 40px;
+    font-size: clamp(28px, 8.5vw, 40px);
     margin: 12px 0;
   }
 
   .power-copy p {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .power-stat-left {
-    top: 17%;
-    right: 5%;
+    top: auto;
+    left: 6%;
+    bottom: 20%;
+    right: auto;
+    text-align: left;
   }
 
   .power-stat-right {
-    bottom: 17%;
+    bottom: 20%;
     right: 5%;
   }
 
   .power-stat-bottom {
-    bottom: 8%;
+    bottom: 7%;
   }
 
   .power-stat strong {
-    font-size: 26px;
+    font-size: clamp(21px, 7vw, 26px);
+  }
+
+  .power-scroll-indicator {
+    display: none;
   }
 
   .tag-left {
@@ -1093,7 +1100,7 @@ h1 .orange {
   }
 
   .power-ending h2 {
-    font-size: 65px;
+    font-size: clamp(42px, 13vw, 65px);
     letter-spacing: -3px;
   }
 
