@@ -133,8 +133,6 @@ a {
   object-position: center;
   z-index: -3;
   background: #050505;
-  transform: translateZ(0);
-  will-change: contents;
 }
 
 .hero-shade {

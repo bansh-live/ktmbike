@@ -22,17 +22,31 @@
     gsap.registerPlugin(ScrollTrigger);
 
     const playhead = { time: 0 };
+    const seekThreshold = 1 / 24;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lastFrame = 0;
+
+    function syncVideoFrame() {
+      if (video.seeking) return;
+
+      const targetTime = Math.min(video.duration, Math.max(0, playhead.time));
+      if (Math.abs(video.currentTime - targetTime) > seekThreshold) {
+        video.currentTime = targetTime;
+      }
+    }
+
+    video.addEventListener("seeked", syncVideoFrame);
 
     gsap.to(playhead, {
       time: video.duration,
       ease: "none",
       onUpdate: () => {
-        if (Math.abs(video.currentTime - playhead.time) > 0.012) {
-          video.currentTime = playhead.time;
-        }
+        syncVideoFrame();
         const frame = Math.min(8, Math.floor((playhead.time / video.duration) * 8) + 1);
-        frameProgress.textContent = String(frame).padStart(2, "0");
+        if (frame !== lastFrame) {
+          frameProgress.textContent = String(frame).padStart(2, "0");
+          lastFrame = frame;
+        }
       },
       scrollTrigger: {
         trigger: hero,

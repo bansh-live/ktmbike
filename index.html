@@ -13,10 +13,26 @@
     rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
   <script defer src="js/hero.js"></script>
-  <script type="module" src="js/power-experience.js"></script>
+  <script type="module">
+    const powerVisual = document.querySelector(".power-sticky");
+
+    if (powerVisual && "IntersectionObserver" in window) {
+      const powerObserver = new IntersectionObserver((entries, observer) => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          import("./js/power-experience.js");
+        }
+      }, { rootMargin: "200px 0px" });
+
+      powerObserver.observe(powerVisual);
+    } else {
+      import("./js/power-experience.js");
+    }
+  </script>
   <script defer src="js/dna-scanner.js"></script>
 </head>
 
@@ -31,7 +47,7 @@
 
   <main id="top">
     <section class="hero" id="hero" aria-label="KTM Duke 390 cinematic reveal">
-      <video class="hero-video" id="heroVideo" src="assets/videos/duke-hero.mp4" muted playsinline preload="metadata"
+      <video class="hero-video" id="heroVideo" src="assets/videos/duke-hero.mp4" muted playsinline preload="auto"
         disablepictureinpicture></video>
       <div class="hero-shade"></div>
       <div class="hero-vignette"></div>
